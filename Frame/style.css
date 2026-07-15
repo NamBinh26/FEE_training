@@ -1,0 +1,81 @@
+/* --- 1. Thiết lập cơ bản & Phông chữ chỉn chu --- */
+body {
+    background-color: #f4f6f9;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color: #333;
+}
+
+/* Giới hạn chiều rộng hiển thị chuẩn, không bị tràn màn hình */
+.max-layout-width {
+    max-width: 1140px;
+    margin: 0 auto;
+}
+
+/* --- 2. Khung bo góc chứa nội dung (Áp dụng cho mọi phân khu) --- */
+.custom-card-section {
+    background-color: #ffffff;
+    border: 1px solid #e3e6f0;
+    border-radius: 0.35rem;
+    padding: 25px;
+    box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.05);
+    margin-bottom: 20px;
+}
+
+/* --- 3. Tiêu đề phân khu có đường kẻ highlight bên trái --- */
+.custom-section-title {
+    background-color: #f8f9fc;
+    border-left: 4px solid #28a745; /* Mặc định xanh lá theo đề bài của bạn */
+    color: #4e73df;
+    font-weight: 700;
+    font-size: 1.05rem;
+    padding: 10px 15px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* --- 4. Cấu hình UTILITY cho Button (Ăn chắc điểm yêu cầu phụ) --- */
+.btn, button, .btn-custom-main {
+    background-color: #28a745 !important; /* Luôn là màu xanh lá (green) */
+    color: #ffffff !important;
+    border: 1px solid #218838 !important;
+    border-radius: 4px;
+    padding: 8px 20px;
+    font-weight: 600;
+    transition: all 0.15s ease-in-out;
+}
+
+.btn:hover, button:hover {
+    background-color: #218838 !important; /* Đậm hơn khi di chuột */
+    cursor: pointer;
+}
+
+/* --- 5. Cấu hình UTILITY cho Placeholder (Chữ gợi ý màu xám nhạt) --- */
+.custom-input::placeholder, 
+input.form-control::placeholder, 
+textarea.form-control::placeholder {
+    color: #d3d3d3 !important; /* Màu Light Gray chuẩn */
+    opacity: 1;
+}
+
+/* --- 6. Lớp hiển thị thông báo lỗi Validation của jQuery --- */
+.invalid-feedback-msg {
+    color: #dc3545;      /* Màu đỏ cảnh báo */
+    font-size: 0.825rem;
+    font-weight: 500;
+    margin-top: 5px;
+    display: none;       /* Mặc định ẩn, jQuery sẽ dùng .show() để hiện */
+}
+
+/* --- 7. Định dạng Table hiển thị chuyên nghiệp --- */
+.table th {
+    background-color: #f8f9fc;
+    color: #4e73df;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+}
+.table td {
+    vertical-align: middle !important;
+}
+

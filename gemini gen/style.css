@@ -1,0 +1,156 @@
+/* Thiết lập nền trang nhẹ nhàng giúp nổi bật các khung nội dung */
+body {
+    background-color: #f4f6f9;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.max-layout-width {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Định dạng khối hộp bao quanh phân khu (Custom Card) */
+.custom-card-section {
+    background-color: #ffffff;
+    border: 1px solid #e3e6f0;
+    border-radius: 0.35rem;
+    padding: 22px;
+    box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.05);
+}
+
+/* Kiểu dáng tiêu đề phân khu có thanh highlight bên trái */
+.custom-section-title {
+    background-color: #f8f9fc;
+    border-left: 4px solid #f0ad4e; /* Thanh highlight đổi sang màu cam đồng bộ */
+    color: #4e73df;
+    font-weight: 700;
+    font-size: 1.05rem;
+    padding: 8px 15px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Bo tròn nhẹ góc ô nhập cho mượt giao diện */
+.custom-input {
+    border-radius: 4px;
+    border: 1px solid #d1d3e2;
+}
+
+/* Hiệu ứng viền khi người dùng click nhấp nháy chuột vào ô nhập */
+.custom-input:focus {
+    border-color: #f0ad4e;
+    box-shadow: 0 0 0 0.2rem rgba(240, 173, 78, 0.25);
+}
+
+/* =========================================================================
+   YÊU CẦU BỔ SUNG 1: TOÀN BỘ NÚT BẤM BẮT BUỘC PHẢI CÓ MÀU CAM (ORANGE)
+   ========================================================================= */
+.btn,
+button,
+input[type="button"],
+input[type="submit"] {
+    background-color: #f0ad4e !important; /* Màu cam chuẩn Bootstrap Warning */
+    color: #ffffff !important;
+    border: 1px solid #eea236 !important;
+    border-radius: 4px;
+    padding: 10px 20px;
+    transition: background-color 0.15s ease-in-out;
+}
+
+/* Đổi sang màu cam đậm hơn khi người dùng di chuột (hover) qua nút */
+.btn:hover,
+button:hover {
+    background-color: #ec971f !important;
+    border-color: #d58512 !important;
+    cursor: pointer;
+}
+
+/* =========================================================================
+   YÊU CẦU BỔ SUNG 2: CHỮ GỢI Ý TRONG Ô (PLACEHOLDER) PHẢI CÓ MÀU XÁM NHẠT (LIGHTGRAY)
+   ========================================================================= */
+.custom-input::placeholder {
+   
+}
+
+/* Hỗ trợ đồng bộ màu hiển thị trên các nhân trình duyệt IE và Edge cũ */
+.custom-input:-ms-input-placeholder {
+    color: lightgray !important;
+}
+.custom-input::-ms-input-placeholder {
+    color: lightgray !important;
+}
+
+/* Lớp quản lý thông báo lỗi Validation ẩn/hiện từ jQuery */
+.invalid-feedback-msg {
+    color: #d9534f; /* Chữ màu đỏ cảnh báo */
+    font-size: 0.825rem;
+    font-weight: 500;
+    margin-top: 4px;
+    display: none; /* Mặc định ẩn đi */
+}
+
+/* Định dạng định kiểu cho tiêu đề bảng danh sách trông gọn gàng */
+.table th {
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.table td {
+    font-size: 0.95rem;
+    vertical-align: middle !important;
+}
+
+
+
+/* =========================================================================
+   YÊU CẦU BỔ SUNG 1: Cấu hình màu Cam mặc định cho các nút bấm chính (Form)
+   ========================================================================= */
+/* Thay vì viết chung cho mọi 'button', ta chỉ chỉ định đích danh nút lưu của Form */
+.btn-main-orange,
+#bookingForm button[type="submit"],
+#projectForm button[type="submit"] {
+    background-color: #f0ad4e !important; 
+    color: #ffffff !important;
+    border: 1px solid #eea236 !important;
+    border-radius: 4px;
+    padding: 10px 20px;
+    font-weight: bold;
+    transition: background-color 0.15s ease-in-out;
+}
+
+#bookingForm button[type="submit"]:hover,
+#projectForm button[type="submit"]:hover {
+    background-color: #ec971f !important;
+    border-color: #d58512 !important;
+    cursor: pointer;
+}
+
+/* =========================================================================
+   CẤU HÌNH CHO NÚT SỬA VÀ XÓA TRÊN TỪNG DÒNG CỦA BẢNG (Hành động động)
+   ========================================================================= */
+/* Thêm !important vào đây để đè lại các cấu hình nút chung nếu có */
+.btn-edit {
+    background-color: #0275d8 !important; /* Màu xanh nước biển chuẩn */
+    color: #ffffff !important;
+    border: 1px solid #025aa5 !important;
+    padding: 4px 12px !important;
+    font-size: 0.85rem !important;
+    font-weight: 600 !important;
+}
+.btn-edit:hover {
+    background-color: #014c87 !important;
+}
+
+.btn-delete {
+    background-color: #d9534f !important; /* Màu đỏ chuẩn */
+    color: #ffffff !important;
+    border: 1px solid #d43f3a !important;
+    padding: 4px 12px !important;
+    font-size: 0.85rem !important;
+    font-weight: 600 !important;
+}
+.btn-delete:hover {
+    background-color: #c9302c !important;
+}

@@ -1,0 +1,81 @@
+/* Định dạng cho ô bị khóa để người dùng biết không sửa tay được */
+.disabled-lock {
+    background-color: #eaecf4 !important; /* Màu xám mờ nhẹ */
+    color: #858796 !important;
+    cursor: not-allowed; /* Biến con trỏ chuột thành hình biển báo cấm */
+}
+
+/* Định dạng nhãn đơn vị đính kèm (VND, m2, USD...) */
+.unit-badge {
+    background-color: #f8f9fc !important;
+    border: 1px solid #d1d3e2 !important;
+    color: #4e73df;
+    font-weight: 700;
+}
+
+
+
+
+/* --- 2. Table --- */
+/* Tùy biến phần đầu (Header) của bảng gọn gàng, chuyên nghiệp */
+.custom-thead th {
+    background-color: #4e73df !important; /* Đồng bộ màu xanh với Label */
+    color: #ffffff !important;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border: none !important;
+}
+
+/* Định dạng các ô dữ liệu bên dưới */
+.table td {
+    vertical-align: middle !important; /* Giúp chữ và nút bấm căn giữa theo chiều dọc */
+    color: #4f5261;
+}
+
+/* NÚT SỬA ĐỘNG TRÊN TỪNG DÒNG */
+.btn-edit {
+    background-color: #0275d8 !important; /* Màu xanh biển */
+    color: #ffffff !important;
+    border: 1px solid #025aa5 !important;
+    padding: 4px 12px !important;
+    font-size: 0.85rem !important;
+    font-weight: 600 !important;
+}
+.btn-edit:hover { background-color: #014c87 !important; }
+
+/* NÚT XÓA ĐỘNG TRÊN TỪNG DÒNG */
+.btn-delete {
+    background-color: #d9534f !important; /* Màu đỏ */
+    color: #ffffff !important;
+    border: 1px solid #d43f3a !important;
+    padding: 4px 12px !important;
+    font-size: 0.85rem !important;
+    font-weight: 600 !important;
+}
+.btn-delete:hover { background-color: #c9302c !important; }
+
+
+
+
+/*bTN*/
+/* Định dạng Nút chính theo tone cam (Hoặc bạn đổi mã màu sang xanh lá tùy đề) */
+.btn-custom-main {
+    background-color: #f0ad4e !important; 
+    color: #ffffff !important;
+    border: 1px solid #eea236 !important;
+    border-radius: 4px;
+    padding: 12px 20px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.2s ease-in-out;
+}
+
+/* Hiệu ứng đổi màu mượt mà khi di chuột qua */
+.btn-custom-main:hover {
+    background-color: #ec971f !important;
+    border-color: #d58512 !important;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    cursor: pointer;
+}

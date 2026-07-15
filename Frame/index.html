@@ -1,0 +1,59 @@
+
+//------------------------------------------------------------------------
+//Khung ô nhập văn bản (Text / Number / Email) có sẵn thẻ chứa lỗi:
+//------------------------------------------------------------------------
+<div class="form-group">
+    <label for="X" class="font-weight-bold text-secondary">Tên Nhãn <span class="text-danger">*</span></label>
+    <input type="text" class="form-control custom-input" id="inputX" placeholder="Chữ gợi ý hiển thị...">
+    <div class="invalid-feedback-msg" id="err-inputX"></div>
+</div>
+
+
+//------------------------------------------------------------------------
+//Khung ô nhập Số có đính kèm đơn vị (Input Groups):
+//------------------------------------------------------------------------
+<div class="form-group">
+    <label for="inputY" class="font-weight-bold text-secondary">Giá trị số <span class="text-danger">*</span></label>
+    <div class="input-group">
+        <input type="number" class="form-control custom-input" id="inputY" placeholder="Ví dụ: 5000">
+        <div class="input-group-append">
+            <span class="input-group-text font-weight-bold bg-light">VND</span> </div>
+    </div>
+    <div class="invalid-feedback-msg" id="err-inputY"></div>
+</div>
+
+
+//------------------------------------------------------------------------
+//Khung ô chọn Dropdown (Select):
+//------------------------------------------------------------------------
+<div class="form-group">
+    <label for="selectZ" class="font-weight-bold text-secondary">Trạng thái / Phân loại <span class="text-danger">*</span></label>
+    <select class="form-control custom-input" id="selectZ">
+        <option value="">-- Chọn một tùy chọn --</option>
+        <option value="TypeA">Tùy chọn A</option>
+        <option value="TypeB">Tùy chọn B</option>
+    </select>
+    <div class="invalid-feedback-msg" id="err-selectZ"></div>
+</div>
+
+
+//------------------------------------------------------------------------
+//Khung Bảng Danh Sách Định Sẵn Dòng "Trống"
+//------------------------------------------------------------------------
+<div class="table-responsive">
+    <table class="table table-bordered table-striped text-center" id="mainTable">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Cột 1</th>
+                <th>Cột 2</th>
+                <th>Hành động</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="no-data-row">
+                <td colspan="4" class="text-center text-muted py-4">Chưa có dữ liệu được đăng ký thành công.</td>
+            </tr>
+        </tbody>
+    </table>
+</div>

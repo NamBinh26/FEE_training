@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polls Management System</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand navbar-dark bg-dark">
+        <div class="container-fluid max-width-container">
+            <div class="navbar-nav w-100 d-flex flex-row justify-content-start font-weight-bold">
+                <span class="navbar-brand mr-4">Polls</span>
+                <a class="nav-item nav-link active" href="#" id="nav-vote">Vote</a>
+                <a class="nav-item nav-link" href="#" id="nav-create">Create</a>
+                <a class="nav-item nav-link" href="#" id="nav-list">List</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid max-width-container mt-4">
+        
+        <div id="page-vote" class="poll-page-content">
+            <h1 class="display-5 font-weight-bold mb-4 text-dark-title">Great poll</h1>
+            <form id="form-vote">
+                <div class="form-group mb-4">
+                    <label class="font-weight-bold">1. it is necessary to you? <span class="text-danger">*</span></label>
+                    <div class="custom-control custom-radio mb-2">
+                        <input type="radio" id="q1-yes" name="necessity" class="custom-control-input" value="Yes" required>
+                        <label class="custom-control-label text-secondary" for="q1-yes">Yes</label>
+                    </div>
+                    <div class="custom-control custom-radio">
+                        <input type="radio" id="q1-no" name="necessity" class="custom-control-input" value="No">
+                        <label class="custom-control-label text-secondary" for="q1-no">No</label>
+                    </div>
+                </div>
+
+                <div class="form-group mb-4">
+                    <label class="font-weight-bold">2. Often pass polls?</label>
+                    <div class="custom-control custom-radio mb-2">
+                        <input type="radio" id="q2-month" name="frequency" class="custom-control-input" value="Once a month">
+                        <label class="custom-control-label text-secondary" for="q2-month">Once a month</label>
+                    </div>
+                    <div class="custom-control custom-radio">
+                        <input type="radio" id="q2-week" name="frequency" class="custom-control-input" value="Once a week">
+                        <label class="custom-control-label text-secondary" for="q2-week">Once a week</label>
+                    </div>
+                </div>
+
+                <div class="form-group mb-4">
+                    <label class="font-weight-bold">3. How old are you?</label>
+                    <div class="custom-control custom-radio mb-2">
+                        <input type="radio" id="q3-1820" name="ageGroup" class="custom-control-input" value="18-20">
+                        <label class="custom-control-label text-secondary" for="q3-1820">18-20</label>
+                    </div>
+                    <div class="custom-control custom-radio">
+                        <input type="radio" id="q3-2123" name="ageGroup" class="custom-control-input" value="21-23">
+                        <label class="custom-control-label text-secondary" for="q3-2123">21-23</label>
+                    </div>
+                </div>
+
+                <div class="text-center pt-3">
+                    <button type="submit" class="btn btn-green px-4 shadow-sm">Retain</button>
+                </div>
+            </form>
+        </div>
+
+        <div id="page-create" class="poll-page-content d-none">
+            <h1 class="display-5 font-weight-bold mb-4 text-dark-title">Create Interview</h1>
+            <form id="form-create">
+                <div class="form-group row justify-content-start mb-5">
+                    <div class="col-12 col-md-8 col-lg-6">
+                        <input type="text" class="form-control custom-placeholder" id="inputPollName" placeholder="Name poll" required>
+                    </div>
+                </div>
+
+                <div class="form-group row justify-content-start">
+                    <div class="col-12 col-md-8 col-lg-6">
+                        <input type="text" class="form-control custom-placeholder mb-3" id="inputQuestion" placeholder="Enter your question">
+                        
+                        <div class="custom-control custom-checkbox mb-2">
+                            <input type="checkbox" class="custom-control-input" id="checkMandatory">
+                            <label class="custom-control-label text-secondary" for="checkMandatory">Mandatory</label>
+                        </div>
+                        
+                        <div class="custom-control custom-checkbox mb-4">
+                            <input type="checkbox" class="custom-control-input" id="checkMultiple">
+                            <label class="custom-control-label text-secondary" for="checkMultiple">You can select multiple options</label>
+                        </div>
+
+                        <label class="font-weight-bold text-muted small uppercase mb-1">Possible answers</label>
+                        <div class="input-group mb-4">
+                            <input type="text" class="form-control custom-placeholder" id="inputAnswer" placeholder="Type your answer">
+                            <div class="input-group-append">
+                                <button class="btn btn-green font-weight-bold px-3" type="button" id="btn-append-answer">+</button>
+                            </div>
+                        </div>
+
+                        <button type="button" class="btn btn-green font-weight-bold mb-4" id="btn-append-question">+ Add question</button>
+                    </div>
+                </div>
+
+                <div class="text-center pt-4 border-top">
+                    <button type="submit" class="btn btn-green px-4 shadow-sm">Retain</button>
+                </div>
+            </form>
+        </div>
+
+        <div id="page-list" class="poll-page-content d-none">
+            <div class="mb-3 d-flex flex-row align-items-center">
+                <button type="button" class="btn btn-green btn-sm mr-1 filter-active">Active</button>
+                <button type="button" class="btn btn-dark btn-sm mr-1">Drafts</button>
+                <button type="button" class="btn btn-outline-secondary bg-white text-secondary btn-sm">Closed</button>
+            </div>
+
+            <div class="table-responsive border rounded bg-white">
+                <table class="table table-bordered mb-0 align-middle">
+                    <thead class="thead-light">
+                        <tr>
+                            <th scope="col" style="width: 5%">#</th>
+                            <th scope="col" style="width: 60%">The list of questions and issues within</th>
+                            <th scope="col" style="width: 35%">Management</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-body-polls">
+                        <tr>
+                            <td>98</td>
+                            <td class="font-weight-bold text-secondary">Great poll</td>
+                            <td>
+                                <button type="button" class="btn btn-green btn-sm btn-manage mr-1">View results</button>
+                                <button type="button" class="btn btn-green btn-sm btn-manage mr-1">Close poll</button>
+                                <button type="button" class="btn btn-green btn-sm btn-manage">Delete</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.4/dist/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

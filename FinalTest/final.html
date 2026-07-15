@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QUAN LY HOC SINH TRUONG THPT ABC</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container-fluid px-5 my-4">
+    <h4 class="text-center font-weight-bold mb-5 text-dark">
+        QUẢN LÝ HỌC SINH <span class="main-title">TRƯỜNG THPT ABC</span>
+    </h4>
+    
+    <form id="studentForm" class="mb-5">
+        <input type="hidden" id="editIndex" value="-1">
+        
+        <div class="form-row mb-3">
+            <div class="form-group col-md-6">
+                <label class="font-weight-bold text-dark mb-1">Họ và tên Học sinh</label>
+                <input type="text" class="form-control form-control-custom" id="fullName" placeholder="Họ và tên học viên">
+                <small class="text-danger error-msg" id="err-fullName"></small>
+            </div>
+            
+            <div class="form-group col-md-3 px-3">
+                <label class="font-weight-bold text-dark mb-1 d-block">Giới tính</label>
+                <div class="pt-2">
+                    <div class="form-check form-check-inline mr-3">
+                        <input class="form-check-input" type="radio" name="gender" id="genderNam" value="Nam" checked>
+                        <label class="form-check-label text-secondary" for="genderNam">Nam</label>
+                    </div>
+                    <div class="form-check form-check-inline mr-3">
+                        <input class="form-check-input" type="radio" name="gender" id="genderNu" value="Nữ">
+                        <label class="form-check-label text-secondary" for="genderNu">Nữ</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="gender" id="genderKhac" value="Khác">
+                        <label class="form-check-label text-secondary" for="genderKhac">Khác</label>
+                    </div>
+                </div>
+                <small class="text-danger error-msg" id="err-gender"></small>
+            </div>
+            
+            <div class="form-group col-md-3">
+                <label class="font-weight-bold text-dark mb-1">Ngày sinh</label>
+                <input type="date" class="form-control form-control-custom text-secondary" id="dob">
+                <small class="text-danger error-msg" id="err-dob"></small>
+            </div>
+        </div>
+
+        <div class="form-row mb-3">
+            <div class="form-group col-md-6">
+                <label class="font-weight-bold text-dark mb-1">Khối lớp học</label>
+                <select class="form-control form-control-custom text-secondary" id="khoi">
+                    <option value="">Chọn Khối lớp học ...</option>
+                    <option value="Khối 10">Khối 10</option>
+                    <option value="Khối 11">Khối 11</option>
+                    <option value="Khối 12">Khối 12</option>
+                </select>
+                <small class="text-danger error-msg" id="err-khoi"></small>
+            </div>
+            
+            <div class="form-group col-md-6">
+                <label class="font-weight-bold text-dark mb-1">Lớp học</label>
+                <select class="form-control form-control-custom text-secondary" id="lop">
+                    <option value="">Chọn lớp học ...</option>
+                </select>
+                <small class="text-danger error-msg" id="err-lop"></small>
+            </div>
+        </div>
+
+        <div class="form-row mb-4 points-row">
+            <div class="form-group">
+                <label class="font-weight-bold text-dark mb-1">Điểm môn Toán</label>
+                <input type="text" class="form-control form-control-custom text-right" id="scoreToan" placeholder="HTML vs CSS">
+                <small class="text-danger error-msg" id="err-scoreToan"></small>
+            </div>
+            
+            <div class="form-group">
+                <label class="font-weight-bold text-dark mb-1">Điểm môn Lý</label>
+                <input type="text" class="form-control form-control-custom text-right" id="scoreLy" placeholder="JavaScript">
+                <small class="text-danger error-msg" id="err-scoreLy"></small>
+            </div>
+            
+            <div class="form-group">
+                <label class="font-weight-bold text-dark mb-1">Điểm môn Hóa</label>
+                <input type="text" class="form-control form-control-custom text-right" id="scoreHoa" placeholder="jQuery">
+                <small class="text-danger error-msg" id="err-scoreHoa"></small>
+            </div>
+        </div>
+
+        <button type="button" class="btn btn-tomato font-weight-bold px-4 py-2" id="btnAction">Lưu thông tin</button>
+    </form>
+
+    <hr>
+
+    <h5 class="text-center font-weight-bold text-dark text-muted tracking-wide my-4">DANH SÁCH HỌC SINH</h5>
+
+    <div class="form-group row no-gutters align-items-center mb-4">
+        <label class="col-xl-3 col-md-4 col-form-label font-weight-bold text-dark text-left pr-2">
+            Nhập tên Học sinh cần tìm kiếm
+        </label>
+        <div class="col-xl-8 col-md-6 pr-2 position-relative">
+            <input type="text" class="form-control form-control-custom" id="searchName" placeholder="Nhập tên Học sinh">
+            <small class="text-danger error-msg position-absolute" id="err-search" style="bottom: -22px; left: 5px;"></small>
+        </div>
+        <div class="col-xl-1 col-md-2">
+            <button type="button" class="btn btn-success btn-block font-weight-bold py-2" id="btnSearch">Search</button>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table text-center table-custom" id="studentTable">
+            <thead>
+                <tr>
+                    <th style="width: 5%">#</th>
+                    <th class="text-left" style="width: 23%">Họ và tên</th>
+                    <th style="width: 10%">Giới tính</th>
+                    <th style="width: 12%">Ngày sinh</th>
+                    <th style="width: 8%">Khối</th>
+                    <th style="width: 10%">Lớp học</th>
+                    <th style="width: 7%">M. Toán</th>
+                    <th style="width: 7%">M. Lý</th>
+                    <th style="width: 7%">M. Hóa</th>
+                    <th style="width: 8%">Đ.TB</th>
+                    <th style="width: 10%">Action</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody">
+                </tbody>
+            <tfoot class="font-weight-bold bg-white" id="tableFooter">
+                <tr>
+                    <td colspan="11" class="text-left py-3 border-0 pl-0">
+                        <span class="text-secondary font-weight-bold mr-2">Thống kê số lượng học sinh:</span>
+                        <span class="badge badge-custom mx-1">Khối 10: <span id="countK10">0</span></span>
+                        <span class="badge badge-custom mx-1">Khối 11: <span id="countK11">0</span></span>
+                        <span class="badge badge-custom mx-1">Khối 12: <span id="countK12">0</span></span>
+                    </td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

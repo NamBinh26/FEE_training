@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real Estate Project Management</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            padding: 20px;
+        }
+        .section-title {
+            background-color: #e9ecef;
+            padding: 8px 15px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            border-left: 5px solid #007bff;
+        }
+        .border-section {
+            border: 1px solid #dee2e6;
+            padding: 15px;
+            background: #fff;
+            border-radius: 4px;
+            height: 100%;
+        }
+        .error-msg {
+            color: red;
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container-fluid">
+    <h3 class="text-center text-uppercase mb-4">Real Estate Project Management</h3>
+
+    <form id="projectForm" novalidate>
+        <div class="row">
+            <div class="col-md-7 mb-4">
+                <div class="border-section">
+                    <div class="section-title">1. Project Information</div>
+                    
+                    <div class="form-group">
+                        <label for="projectName">Project Name <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="projectName">
+                        <div class="error-msg" id="err-projectName"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="investor">Investor <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="investor">
+                        <div class="error-msg" id="err-investor"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address">Project Construction Address <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="address">
+                        <div class="error-msg" id="err-address"></div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group col-md-6">
+                            <label for="constDate">Construction Date <span class="text-danger">*</span></label>
+                            <input type="date" class="form-control" id="constDate">
+                            <div class="error-msg" id="err-constDate"></div>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label for="compDate">Completion Date <span class="text-danger">*</span></label>
+                            <input type="date" class="form-control" id="compDate">
+                            <div class="error-msg" id="err-compDate"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group col-md-4">
+                            <label for="area">Construction Area <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <input type="number" class="form-control" id="area">
+                                <div class="input-group-append">
+                                    <span class="input-group-text">m²</span>
+                                </div>
+                            </div>
+                            <div class="error-msg" id="err-area"></div>
+                        </div>
+                        <div class="form-group col-md-5">
+                            <label for="price">Sale Price <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <input type="number" class="form-control" id="price">
+                                <div class="input-group-append">
+                                    <span class="input-group-text">VND</span>
+                                </div>
+                            </div>
+                            <div class="error-msg" id="err-price"></div>
+                        </div>
+                        <div class="form-group col-md-3">
+                            <label for="floors">Number of Floors <span class="text-danger">*</span></label>
+                            <input type="number" class="form-control" id="floors">
+                            <div class="error-msg" id="err-floors"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="status">Project Status <span class="text-danger">*</span></label>
+                        <select class="form-control" id="status">
+                            <option value="">-- Select Status --</option>
+                            <option value="Planning">Planning</option>
+                            <option value="Under Construction">Under Construction</option>
+                            <option value="Completed">Completed</option>
+                        </select>
+                        <div class="error-msg" id="err-status"></div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" id="btnSave">Save Project Information</button>
+                </div>
+            </div>
+
+            <div class="col-md-5 mb-4">
+                <div class="border-section">
+                    <div class="section-title">2. Real Estate Type of Project</div>
+                    
+                    <label class="font-weight-bold">Select Real Estate Type <span class="text-danger">*</span></label>
+                    
+                    <div class="form-group">
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="reType" id="typeSocial" value="Social Housing">
+                            <label class="form-check-input-label" for="typeSocial">Social Housing</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="reType" id="typeLowIncome" value="Low-Income Apartments">
+                            <label class="form-check-input-label" for="typeLowIncome">Low-Income Apartments</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="reType" id="typeLuxury" value="Luxury Apartments">
+                            <label class="form-check-input-label" for="typeLuxury">Luxury Apartments</label>
+                        </div>
+                        <div class="error-msg" id="err-reType" style="display:block; color: red;"></div>
+                    </div>
+
+                    <div class="form-group mt-4">
+                        <label for="transferYears">Number of Years Allowed for Transfer</label>
+                        <input type="text" class="form-control" id="transferYears" disabled placeholder="Select type to view years...">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <div class="row mt-2">
+        <div class="col-12">
+            <div class="border-section">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div class="section-title m-0">3. Project List</div>
+                    <div class="form-inline">
+                        <label for="filterType" class="mr-2 font-weight-bold">Select Real Estate Type:</label>
+                        <select class="form-control form-control-sm" id="filterType">
+                            <option value="All">All</option>
+                            <option value="Social Housing">Social Housing</option>
+                            <option value="Low-Income Apartments">Low-Income Apartments</option>
+                            <option value="Luxury Apartments">Luxury Apartments</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped" id="projectTable">
+                        
+                        <thead class="thead-dark">
+                            <tr>
+                                <th>#</th>
+                                <th>Project Name</th>
+                                <th>Investor</th>
+                                <th>Address</th>
+                                <th>Construction Date</th>
+                                <th>Completion Date</th>
+                                <th>Area (m²)</th>
+                                <th>Real Estate Type</th>
+                                <th>Status</th>
+                                <th>Sale Price (VND)</th>
+                                <th>Years</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr class="no-data-row">
+                                <td colspan="11" class="text-center text-muted">No project available.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.6.4/dist/jquery.min.js"></script>
+
+<script src="script.js"></script> 
+
+    
+    
+
+</body>
+</html>

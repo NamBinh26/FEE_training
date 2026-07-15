@@ -1,0 +1,92 @@
+/* Tối ưu hóa chiều rộng bố cục hiển thị giống hệt đề bài */
+body {
+    background-color: #fafafa;
+    font-family: Arial, sans-serif;
+}
+
+.max-width-container {
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+/* Kiểu dáng thanh Navbar đen lì */
+.bg-dark {
+    background-color: #1a1a1a !important;
+    padding: 0.3rem 1rem;
+}
+
+.navbar-brand {
+    font-size: 1.3rem;
+    color: #ffffff !important;
+}
+
+.navbar-nav .nav-link {
+    color: #999999 !important;
+    padding: 0.5rem 1rem !important;
+    margin-right: 5px;
+}
+
+.navbar-nav .nav-link:hover, 
+.navbar-nav .nav-link.active {
+    color: #ffffff !important;
+}
+
+.text-dark-title {
+    color: #333333;
+}
+
+/* =========================================================================
+   YÊU CẦU 1: BẮT BUỘC TOÀN BỘ CÁC NÚT (BUTTON) TRÊN WEB PHẢI CÓ MÀU XANH LÁ
+   ========================================================================= */
+.btn,
+button,
+.btn-green,
+input[type="button"],
+input[type="submit"] {
+    background-color: #5cb85c !important; /* Màu xanh lá đặc trưng Bootstrap 4 Success/Green */
+    color: #ffffff !important;
+    border: 1px solid #4cae4c !important;
+    border-radius: 4px;
+    transition: all 0.2s ease-in-out;
+}
+
+/* Hiệu ứng di chuột vào nút */
+.btn:hover,
+button:hover,
+.btn-green:hover {
+    background-color: #449d44 !important;
+    border-color: #398439 !important;
+}
+
+/* Giữ ngoại lệ cho 2 nút phụ Drafts và Closed trong bảng lọc trạng thái */
+.btn-dark {
+    background-color: #2e3d49 !important;
+    border-color: #2e3d49 !important;
+}
+.btn-outline-secondary {
+    background-color: #ffffff !important;
+    color: #777777 !important;
+    border-color: #cccccc !important;
+}
+
+/* Định dạng kích thước nút hành động nhỏ trong bảng */
+.btn-manage {
+    padding: 2px 8px !important;
+    font-size: 0.85rem !important;
+}
+
+/* =========================================================================
+   YÊU CẦU 2: CHỮ GỢI Ý TRONG Ô NHẬP LIỆU (PLACEHOLDER) PHẢI LÀ MÀU XÁM NHẠT
+   ========================================================================= */
+.custom-placeholder::placeholder {
+    color: #d3d3d3 !important; /* Light gray chuẩn kỹ thuật */
+    opacity: 1; /* Hiển thị đồng bộ cho cả trình duyệt Firefox */
+}
+
+/* Hỗ trợ các trình duyệt nhân Chromium cũ, Edge và IE */
+.custom-placeholder:-ms-input-placeholder {
+    color: #d3d3d3 !important;
+}
+.custom-placeholder::-ms-input-placeholder {
+    color: #d3d3d3 !important;
+}

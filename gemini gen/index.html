@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Booking Management</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="container-fluid py-4 max-layout-width">
+    <h3 class="text-center text-uppercase font-weight-bold mb-4 text-dark">Hotel Booking Management</h3>
+
+    <form id="bookingForm" novalidate>
+        <div class="row">
+            
+            <div class="col-md-6 mb-4">
+                <div class="custom-card-section h-100">
+                    <div class="custom-section-title">1. Customer Information</div>
+                    
+                    <div class="form-group">
+                        <label for="custName" class="font-weight-bold text-secondary">Customer Name <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control custom-input" id="custName" placeholder="Enter customer full name">
+                        <div class="invalid-feedback-msg" id="err-custName"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="custPhone" class="font-weight-bold text-secondary">Phone Number <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control custom-input" id="custPhone" placeholder="e.g. 0912345678">
+                        <div class="invalid-feedback-msg" id="err-custPhone"></div>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label for="stayNights" class="font-weight-bold text-secondary">Number of Nights <span class="text-danger">*</span></label>
+                        <input type="number" class="form-control custom-input" id="stayNights" placeholder="e.g. 3">
+                        <div class="invalid-feedback-msg" id="err-stayNights"></div>
+                    </div>
+
+                    <button type="submit" class="btn btn-block font-weight-bold" id="btnSubmit">Xác nhận Đặt Phòng</button>
+                </div>
+            </div>
+
+            <div class="col-md-6 mb-4">
+                <div class="custom-card-section h-100 d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="custom-section-title">2. Room Type & Pricing</div>
+                        
+                        <label class="font-weight-bold text-dark mb-3">Select Room Type <span class="text-danger">*</span></label>
+                        
+                        <div class="form-group pl-2">
+                            <div class="custom-control custom-radio mb-2">
+                                <input type="radio" id="roomStandard" name="roomType" class="custom-control-input" value="Standard">
+                                <label class="custom-control-label text-secondary" for="roomStandard">Standard (500,000 VND / night)</label>
+                            </div>
+                            <div class="custom-control custom-radio mb-2">
+                                <input type="radio" id="roomDeluxe" name="roomType" class="custom-control-input" value="Deluxe">
+                                <label class="custom-control-label text-secondary" for="roomDeluxe">Deluxe (1,000,000 VND / night)</label>
+                            </div>
+                            <div class="custom-control custom-radio mb-3">
+                                <input type="radio" id="roomSuite" name="roomType" class="custom-control-input" value="Suite">
+                                <label class="custom-control-label text-secondary" for="roomSuite">Suite (2,500,000 VND / night)</label>
+                            </div>
+                            <div class="invalid-feedback-msg" id="err-roomType" style="display: none;"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-group mt-4">
+                        <label for="roomPrice" class="font-weight-bold text-muted small text-uppercase">Room Price Per Night</label>
+                        <div class="input-group">
+                            <input type="text" class="form-control custom-input bg-light" id="roomPrice" disabled placeholder="Select room type above...">
+                            <div class="input-group-append">
+                                <span class="input-group-text font-weight-bold bg-light">VND</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </form>
+
+    <div class="row mt-2">
+        <div class="col-12">
+            <div class="custom-card-section">
+                <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center pb-3 mb-3 border-bottom">
+                    <div class="custom-section-title m-0 mb-2 mb-sm-0">3. Booking List</div>
+                    <div class="form-inline">
+                        <label for="filterRoomType" class="mr-2 font-weight-bold text-secondary small text-uppercase">Filter by Room Type:</label>
+                        <select class="form-control form-control-sm custom-input" id="filterRoomType">
+                            <option value="All">All Rooms</option>
+                            <option value="Standard">Standard</option>
+                            <option value="Deluxe">Deluxe</option>
+                            <option value="Suite">Suite</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped text-center align-middle" id="bookingTable">
+                        <thead class="thead-dark">
+                            <tr>
+                                <th>#</th>
+                                <th>Customer Name</th>
+                                <th>Phone Number</th>
+                                <th>Room Type</th>
+                                <th>Duration</th>
+                                <th>Price / Night</th>
+                                <th>Total Payment</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="no-data-row">
+                                <td colspan="8" class="text-center text-muted py-4">Chưa có lượt đặt phòng nào được đăng ký thành công.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.6.4/dist/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

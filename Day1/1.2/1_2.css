@@ -1,0 +1,99 @@
+/* Reset định dạng mặc định của trình duyệt */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    background-color: #f5f5f5;
+}
+
+/* 1. Cấu hình khung chứa chính (Grid Container) */
+.grid-container {
+    display: grid;
+    /* Chia làm 3 cột: Cột giữa tự co giãn (1fr), 2 cột bên rộng 120px */
+    grid-template-columns: 120px 1fr 120px; 
+    /* Chia làm 4 dòng với chiều cao tương ứng */
+    grid-template-rows: 80px 150px 150px 60px; 
+    /* Khoảng cách (khe hở) giữa các ô */
+    gap: 10px; 
+    /* Vẽ sơ đồ không gian ma trận */
+    grid-template-areas: 
+        "header header header"
+        "left   midTop right"
+        "left   midBot right"
+        "footer footer footer";
+    
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* 2. Định dạng chung cho tất cả các ô (Grid Items) */
+.grid-item {
+    border: 2px solid #000;
+    padding: 10px;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+/* 3. Chỉ định chính xác vị trí vùng và màu sắc cho từng phần tử */
+.header { 
+    grid-area: header; 
+    background-color: #1abc9c; 
+}
+
+.left-col { 
+    grid-area: left; 
+    background-color: #f39c12; 
+}
+
+.mid-top { 
+    grid-area: midTop; 
+    background-color: #d3d3d3; 
+}
+
+.mid-bottom { 
+    grid-area: midBot; 
+    background-color: #ffc0cb; 
+}
+
+.right-col { 
+    grid-area: right; 
+    background-color: #add8e6; 
+}
+
+.footer { 
+    grid-area: footer; 
+    background-color: #90ee90; 
+}
+
+@media screen and (max-width: 768px) {
+    .grid-container {
+        /* Chuyển thành 1 cột duy nhất để vừa vặn chiều ngang điện thoại */
+        grid-template-columns: 1fr; 
+        
+        /* 6 item xếp chồng lên nhau -> chia làm 6 dòng tự động co giãn theo nội dung */
+        grid-template-rows: auto; 
+        
+        /* Sắp xếp lại thứ tự xuất hiện của các vùng từ trên xuống dưới */
+        grid-template-areas: 
+            "header"
+            "left"
+            "midTop"
+            "midBot"
+            "right"
+            "footer";
+    }
+
+    /* Giảm nhẹ padding và font-size trên điện thoại nhìn cho cân đối */
+    body {
+        padding: 10px;
+    }
+    .grid-item {
+        padding: 15px 10px;
+        font-size: 1rem;
+    }

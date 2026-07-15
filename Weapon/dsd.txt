@@ -1,0 +1,217 @@
+
+1. Cụm Thẻ Ô Nhập Liệu Văn Bản & Số (Input Text / Number)
+<div class="form-group">
+    <label for="custName" class="custom-label">Customer Name <span class="text-danger">*</span></label>
+    <input type="text" class="form-control custom-input" id="custName" placeholder="Enter full name...">
+    <div class="invalid-feedback-msg" id="err-custName"></div>
+</div>
+
+//CSS
+/* Nhãn hiển thị phía trên ô nhập */
+.custom-label {
+    font-weight: 600;
+    color: #4e73df; /* Màu xanh nước biển đậm cá tính */
+    font-size: 0.95rem;
+    margin-bottom: 6px;
+}
+
+/* Ô nhập liệu tinh chỉnh bo góc và viền nhẹ */
+.custom-input {
+    border: 1px solid #d1d3e2;
+    border-radius: 4px;
+    padding: 10px 12px;
+    height: auto; /* Tránh bị bóp nghẹt chiều cao trên một số máy */
+}
+
+/* Hiệu ứng sáng viền khi click chuột vào ô nhập */
+.custom-input:focus {
+    border-color: #f0ad4e; /* Đổi màu tùy ý theo tone đề bài */
+    box-shadow: 0 0 0 0.2rem rgba(240, 173, 78, 0.25);
+}
+
+/* Ép chữ gợi ý (Placeholder) ăn màu xám nhạt */
+.custom-input::placeholder {
+    color: lightgray !important;
+    opacity: 1;
+}
+
+/* Thẻ báo lỗi validation dưới ô nhập */
+.invalid-feedback-msg {
+    color: #d9534f; /* Màu đỏ cảnh báo */
+    font-size: 0.825rem;
+    font-weight: 500;
+    margin-top: 4px;
+    display: none; /* Mặc định ẩn, jQuery dùng .show() để hiện */
+}
+
+
+
+
+2. Cụm Thẻ Lựa Chọn Duy Nhất (Radio Button)
+<div class="form-group">
+    <label class="custom-label">Select Service Type <span class="text-danger">*</span></label>
+    <div class="pl-2">
+        <div class="custom-control custom-radio mb-2">
+            <input type="radio" id="typeA" name="serviceType" class="custom-control-input" value="TypeA">
+            <label class="custom-control-label text-secondary" for="typeA">Service Option A</label>
+        </div>
+        <div class="custom-control custom-radio mb-2">
+            <input type="radio" id="typeB" name="serviceType" class="custom-control-input" value="TypeB">
+            <label class="custom-control-label text-secondary" for="typeB">Service Option B</label>
+        </div>
+        <div class="invalid-feedback-msg" id="err-serviceType"></div>
+    </div>
+</div>
+
+//CSS
+/* Tăng kích thước vòng tròn Radio của Bootstrap cho dễ bấm */
+.custom-control-label::before, 
+.custom-control-label::after {
+    top: 0.15rem;
+    width: 1.1rem;
+    height: 1.1rem;
+}
+
+/* Đổi màu vòng tròn khi được tích chọn (Active) */
+.custom-control-input:checked ~ .custom-control-label::before {
+    border-color: #f0ad4e !important;
+    background-color: #f0ad4e !important;
+}
+
+
+3.Cụm Thẻ Danh Sách Thả Xuống (Select Box / Dropdown)
+<div class="form-group">
+    <label for="citySelect" class="custom-label">Select City</label>
+    <select class="form-control custom-input" id="citySelect">
+        <option value="">-- Choose a location --</option>
+        <option value="DN">Đà Nẵng</option>
+        <option value="HN">Hà Nội</option>
+        <option value="HCM">Hồ Chí Minh</option>
+    </select>
+    <div class="invalid-feedback-msg" id="err-citySelect"></div>
+</div>
+
+//CSS
+/* Select dùng chung class .custom-input ở mục 1 để đồng bộ giao diện */
+select.custom-input {
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 10px 12px;
+    -webkit-appearance: none; /* Ẩn mũi tên mặc định xấu xí của trình duyệt */
+    -moz-appearance: none;
+    appearance: none;
+}
+
+
+4. Thẻ Nút Bấm Thực Thi (Submit / Action Button)
+<button type="submit" class="btn btn-block btn-custom-main" id="btnSubmit">Submit Information</button>
+
+/* Định dạng Nút chính theo tone cam (Hoặc bạn đổi mã màu sang xanh lá tùy đề) */
+.btn-custom-main {
+    background-color: #f0ad4e !important; 
+    color: #ffffff !important;
+    border: 1px solid #eea236 !important;
+    border-radius: 4px;
+    padding: 12px 20px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.2s ease-in-out;
+}
+
+/* Hiệu ứng đổi màu mượt mà khi di chuột qua */
+.btn-custom-main:hover {
+    background-color: #ec971f !important;
+    border-color: #d58512 !important;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    cursor: pointer;
+}
+
+
+
+5. Cấu Trúc Bảng Dữ Liệu (Table) kèm Nút Thao Tác (Sửa/Xóa)
+<div class="table-responsive">
+    <table class="table table-bordered table-striped text-center align-middle" id="mainTable">
+        <thead class="custom-thead">
+            <tr>
+                <th>#</th>
+                <th>Full Name</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="no-data-row">
+                <td colspan="4" class="text-center text-muted py-4">No data available in table.</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+/* Tùy biến phần đầu (Header) của bảng gọn gàng, chuyên nghiệp */
+.custom-thead th {
+    background-color: #4e73df !important; /* Đồng bộ màu xanh với Label */
+    color: #ffffff !important;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border: none !important;
+}
+
+/* Định dạng các ô dữ liệu bên dưới */
+.table td {
+    vertical-align: middle !important; /* Giúp chữ và nút bấm căn giữa theo chiều dọc */
+    color: #4f5261;
+}
+
+/* NÚT SỬA ĐỘNG TRÊN TỪNG DÒNG */
+.btn-edit {
+    background-color: #0275d8 !important; /* Màu xanh biển */
+    color: #ffffff !important;
+    border: 1px solid #025aa5 !important;
+    padding: 4px 12px !important;
+    font-size: 0.85rem !important;
+    font-weight: 600 !important;
+}
+.btn-edit:hover { background-color: #014c87 !important; }
+
+/* NÚT XÓA ĐỘNG TRÊN TỪNG DÒNG */
+.btn-delete {
+    background-color: #d9534f !important; /* Màu đỏ */
+    color: #ffffff !important;
+    border: 1px solid #d43f3a !important;
+    padding: 4px 12px !important;
+    font-size: 0.85rem !important;
+    font-weight: 600 !important;
+}
+.btn-delete:hover { background-color: #c9302c !important; }
+
+
+6. Cụm Ô Nhập Bị Khóa Tự Động Tính Toán (Disabled Input)
+<div class="form-group">
+    <label for="autoTotal" class="custom-label">Total Amount (Auto Calculated)</label>
+    <div class="input-group">
+        <input type="text" class="form-control custom-input disabled-lock" id="autoTotal" disabled placeholder="Waiting for parameters...">
+        <div class="input-group-append">
+            <span class="input-group-text unit-badge">VND</span>
+        </div>
+    </div>
+</div>
+
+/* Định dạng cho ô bị khóa để người dùng biết không sửa tay được */
+.disabled-lock {
+    background-color: #eaecf4 !important; /* Màu xám mờ nhẹ */
+    color: #858796 !important;
+    cursor: not-allowed; /* Biến con trỏ chuột thành hình biển báo cấm */
+}
+
+/* Định dạng nhãn đơn vị đính kèm (VND, m2, USD...) */
+.unit-badge {
+    background-color: #f8f9fc !important;
+    border: 1px solid #d1d3e2 !important;
+    color: #4e73df;
+    font-weight: 700;
+}
+
